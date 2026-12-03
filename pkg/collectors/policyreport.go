@@ -83,11 +83,11 @@ func wrapPolicyReportFunc(f func(*unstructured.Unstructured) metric.Family) func
 
 func createPolicyReportListWatchWithClient(client dynamic.Interface, ns string) cache.ListWatch {
 	return cache.ListWatch{
-		ListFunc: func(opts metav1.ListOptions) (runtime.Object, error) {
-			return client.Resource(policyReportGvr).Namespace(ns).List(context.TODO(), opts)
+		ListWithContextFunc: func(ctx context.Context, opts metav1.ListOptions) (runtime.Object, error) {
+			return client.Resource(policyReportGvr).Namespace(ns).List(ctx, opts)
 		},
-		WatchFunc: func(opts metav1.ListOptions) (watch.Interface, error) {
-			return client.Resource(policyReportGvr).Namespace(ns).Watch(context.TODO(), opts)
+		WatchFuncWithContext: func(ctx context.Context, opts metav1.ListOptions) (watch.Interface, error) {
+			return client.Resource(policyReportGvr).Namespace(ns).Watch(ctx, opts)
 		},
 	}
 }
